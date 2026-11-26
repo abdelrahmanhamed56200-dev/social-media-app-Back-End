@@ -1,0 +1,83 @@
+import { model, Schema } from "mongoose";
+import { Gender, Provider } from "../../../lib/enum/enum.js";
+import type { IUser } from "../interface/user.interface.js";
+
+const schema = new Schema<IUser>(
+  {
+    userName: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 2,
+      maxlength: 20,
+    },
+
+    email: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      unique: true,
+    },
+    phoneNumber: {
+      type: String,
+      trim: true,
+    },
+
+    password: {
+      type: String,
+      required: function () {
+        return this.provider === Provider.LOCAL;
+      },
+      trim: true,
+    },
+
+    provider: {
+      type: String,
+      enum: Object.values(Provider),
+      default: Provider.LOCAL,
+      required: true,
+    },
+
+    gender: {
+      type: String,
+      enum: Object.values(Gender),
+      default: Gender.MALE,
+    },
+
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
+
+    twoStepVerification: {
+      type: Boolean,
+      default: false,
+    },
+
+    isPermanentlyLocked: {
+      type: Boolean,
+      default: false,
+    },
+
+    failedLoginAttempts: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    isPrivate: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+export const User = model<IUser>("User", schema);
