@@ -29,4 +29,12 @@ export abstract class AbstractRepository<T> {
   async findById(id: string) {
     return this.model.findById(id);
   }
+
+  async findAll(filter: QueryFilter<T>) {
+    return this.model.find(filter);
+  }
+
+  async deleteMany(filter: QueryFilter<T>) {
+    return this.model.deleteMany(filter);
+  }
 }
