@@ -1,0 +1,34 @@
+export const TOKENS = {
+  // Controllers
+  AuthController: Symbol("AuthController"),
+  UserController: Symbol("UserController"),
+  PostController: Symbol("PostController"),
+  CommentController: Symbol("CommentController"),
+  FollowController: Symbol("FollowController"),
+  // Services
+  AuthService: Symbol("AuthService"),
+  UserService: Symbol("UserService"),
+  PostService: Symbol("PostService"),
+  FollowService: Symbol("FollowService"),
+  CommentService: Symbol("CommentService"),
+  // Repositories
+  UserRepository: Symbol("UserRepository"),
+  RefreshSessionRepository: Symbol("RefreshSessionRepository"),
+  FollowRepository: Symbol("FollowRepository"),
+  FollowRequestRepository: Symbol("FollowRequestRepository"),
+  PostRepository: Symbol("PostRepository"),
+  CommentRepository: Symbol("CommentRepository"),
+  FriendRequestRepository: Symbol("FriendRequestRepository"),
+  FriendListRepository: Symbol("FriendListRepository"),
+  BlockListRepository: Symbol("BlockListRepository"),
+  // Other
+  Logger: Symbol("Logger"),
+  Config: Symbol("Config"),
+  Database: Symbol("Database"),
+  S3CloudProvider: Symbol("CloudProvider"),
+  CacheProvider: Symbol("CacheProvider"),
+  NodeMailProvider: Symbol("NodeMailProvider"),
+  MailjetProvider: Symbol("MailjetProvider"),
+  MailProvider: Symbol("MailProvider"),
+  FirebaseProvider: Symbol("FirebaseProvider"),
+};

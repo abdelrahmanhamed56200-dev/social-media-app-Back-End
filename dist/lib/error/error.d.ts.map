@@ -1,0 +1,1 @@
+{"version":3,"file":"error.d.ts","sourceRoot":"","sources":["../../../src/lib/error/error.ts"],"names":[],"mappings":"AAAA,qBAAa,QAAS,SAAQ,KAAK;IAGE,UAAU,EAAC,MAAM;IAAc,aAAa,EAAE,OAAO;gBAA5E,OAAO,EAAC,MAAM,EAAS,UAAU,GAAC,MAAY,EAAQ,aAAa,GAAE,OAAc;CAShG"}
