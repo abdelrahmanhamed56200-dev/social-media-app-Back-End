@@ -181,4 +181,75 @@ export class UserController {
       next(error);
     }
   };
+
+  createGroup = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const userId = req.user?.sub;
+      const group = await this.userService.createGroup(userId!, req.body);
+      res.json({
+        success: true,
+        message: "Group created successfully",
+        data: { group },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  getGroups = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const userId = req.user?.sub;
+      const groups = await this.userService.getGroups(userId!);
+      res.json({
+        success: true,
+        message: "Groups fetched successfully",
+        data: { groups },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  getFriends = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const userId = req.user?.sub;
+      const friends = await this.userService.getFriends(userId!);
+      res.json({
+        success: true,
+        message: "Groups fetched successfully",
+        data: { friends: friends },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  getPrivateMessages = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const userId = req.user?.sub;
+      const friendId = req.params.friendId;
+      const privateMessages = await this.userService.getPrivateMessages(userId!, friendId as string);
+      res.json({
+        success: true,
+        message: "Private messages fetched successfully",
+        data: { privateMessages: privateMessages },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+  getGroupMessages = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const userId = req.user?.sub;
+      const groupId = req.params.groupId;
+      const groupMessages = await this.userService.getPrivateMessages(userId!, groupId as string);
+      res.json({
+        success: true,
+        message: "Group messages fetched successfully",
+        data: { groupMessages: groupMessages },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
 }

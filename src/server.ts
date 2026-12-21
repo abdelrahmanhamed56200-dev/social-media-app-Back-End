@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 import { env } from "./lib/config/env.js";
 import { connectDB } from "./lib/db/connection.js";
 import { Server } from "socket.io";
+import { initSocket } from "./lib/socket-io/socket.js";
 
 const app = createApp();
 const server = http.createServer(app);
@@ -14,13 +15,7 @@ async function bootstrap() {
   try {
     await connectDB();
 
-    const io = new Server(server, { cors: { origin: `*` } });
-    io.on("connection", (socket) => {
-      console.log("a user connected");
-      socket.on("disconnect", () => {
-        console.log("user disconnected");
-      });
-    });
+    initSocket(server);
 
     server.listen(env.port, () => {
       console.log(`Server is running on port ${env.port}`);

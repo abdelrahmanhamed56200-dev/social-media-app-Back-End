@@ -25,6 +25,8 @@ import { mailProvider } from "../email/init.js";
 import { FriendRequestRepository } from "../../app/user/repository/friend-request-repository.js";
 import { FriendListRepository } from "../../app/user/repository/friend-list-repository.js";
 import { BlockListRepository } from "../../app/user/repository/block-list-repository.js";
+import { GroupRepository } from "../../app/user/repository/group.repository.js";
+import { MessageRepository } from "../../app/user/repository/message.repository.js";
 
 //Services
 container.registerSingleton<UserService>(TOKENS.UserService, UserService);
@@ -50,6 +52,8 @@ container.registerSingleton<CommentRepository>(TOKENS.CommentRepository, Comment
 container.registerSingleton<FriendRequestRepository>(TOKENS.FriendRequestRepository, FriendRequestRepository);
 container.registerSingleton<FriendListRepository>(TOKENS.FriendListRepository, FriendListRepository);
 container.registerSingleton<BlockListRepository>(TOKENS.BlockListRepository, BlockListRepository);
+container.registerSingleton<GroupRepository>(TOKENS.GroupRepository, GroupRepository);
+container.registerSingleton<MessageRepository>(TOKENS.MessageRepository, MessageRepository);
 
 //Utils
 container.registerInstance(TOKENS.CacheProvider, cacheProvider);

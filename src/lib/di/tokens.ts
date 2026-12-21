@@ -21,6 +21,8 @@ export const TOKENS = {
   FriendRequestRepository: Symbol("FriendRequestRepository"),
   FriendListRepository: Symbol("FriendListRepository"),
   BlockListRepository: Symbol("BlockListRepository"),
+  MessageRepository: Symbol("MessageRepository"),
+  GroupRepository: Symbol("GroupRepository"),
   // Other
   Logger: Symbol("Logger"),
   Config: Symbol("Config"),

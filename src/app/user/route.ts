@@ -28,4 +28,9 @@ userRouter.post("/create-friend-request", authGuard, userController.createFriend
 userRouter.post("/accept-friend-request/:requestId", authGuard, userController.acceptRequest);
 userRouter.post("/reject-friend-request/:requestId", authGuard, userController.rejectRequest);
 userRouter.post("/block-user", authGuard, userController.blockUser);
+userRouter.post("/group", authGuard, userController.createGroup);
+userRouter.get("/groups", authGuard, userController.getGroups);
+userRouter.get("/friends", authGuard, userController.getFriends);
+userRouter.get("/messages/private/:friendId", authGuard, userController.getPrivateMessages);
+userRouter.get("/messages/group/:groupId", authGuard, userController.getGroupMessages);
 export default userRouter;

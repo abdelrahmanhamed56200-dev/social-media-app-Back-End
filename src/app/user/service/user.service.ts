@@ -12,17 +12,23 @@ import type { FriendRequestRepository } from "../repository/friend-request-repos
 import type { FriendListRepository } from "../repository/friend-list-repository.js";
 import type { BlockListRepository } from "../repository/block-list-repository.js";
 import type { ICacheProvider } from "../../../pkg/cache/cache.interface.js";
-
+import type { CreateGroupDTO } from "../dto/user-group-dto.js";
+import type { GroupRepository } from "../repository/group.repository.js";
+import crypto from "crypto";
+import type { MessageRepository } from "../repository/message.repository.js";
+import type { OnModel } from "../interface/message.interface.js";
 @injectable()
 export class UserService {
   constructor(
-    @inject(TOKENS.UserRepository) private readonly userRepository: UserRepository,
     @inject(TOKENS.S3CloudProvider) private readonly cloudProvider: ICloudProvider,
+    @inject(TOKENS.CacheProvider) private readonly cacheProvider: ICacheProvider,
+    @inject(TOKENS.UserRepository) private readonly userRepository: UserRepository,
+    @inject(TOKENS.GroupRepository) private readonly groupRepository: GroupRepository,
     @inject(TOKENS.FollowRepository) private readonly followRepository: FollowRepository,
     @inject(TOKENS.FriendRequestRepository) private readonly friendRequestRepository: FriendRequestRepository,
     @inject(TOKENS.FriendListRepository) private readonly friendListRepository: FriendListRepository,
     @inject(TOKENS.BlockListRepository) private readonly blockListRepository: BlockListRepository,
-    @inject(TOKENS.CacheProvider) private readonly cacheProvider: ICacheProvider,
+    @inject(TOKENS.MessageRepository) private readonly messageRepository: MessageRepository,
   ) {}
   getProfile = async (userId: string) => {
     const user = await this.userRepository.findProfileById(userId);
@@ -168,5 +174,88 @@ export class UserService {
     this.cacheProvider.sRem(key2, userId);
     const key = `blocked:${userId}`;
     await this.cacheProvider.sAdd(key, blockedUserId);
+  };
+
+  createGroup = async (userId: string, createGroupDto: CreateGroupDTO) => {
+    createGroupDto.users?.push(userId);
+    const group = await this.groupRepository.create({
+      name: createGroupDto.name,
+      users: createGroupDto.users!,
+      admins: [userId],
+      roomId: crypto.randomUUID(),
+    });
+    return group;
+  };
+
+  getGroups = async (userId: string) => {
+    const groups = await this.groupRepository.getMany({
+      users: { $in: [userId] },
+    });
+    return groups;
+  };
+
+  getFriends = async (userId: string) => {
+    const friends = await this.friendListRepository.getMany(
+      {
+        $or: [{ userId: userId }, { friendId: userId }],
+      },
+      {
+        lean: true,
+        populate: [
+          { path: "userId", select: "-password" },
+          { path: "friendId", select: "-password" },
+        ],
+      },
+    );
+    friends.map((f: any) => {
+      if (f.userId._id.toString() === userId) {
+        const { userId, ...rest } = f;
+        return { ...rest, friend: rest.friendId, friendId: undefined };
+      }
+      if (f.friendId._id.toString() !== userId) {
+        const { friendId, ...rest } = f;
+        return { ...rest, friend: rest.userId, userId: undefined };
+      }
+    });
+    return friends;
+  };
+
+  getPrivateMessages = async (userId: string, friendId: string) => {
+    const message = await this.messageRepository.getMany(
+      {
+        $or: [
+          { from: userId, to: friendId },
+          { from: friendId, to: userId },
+        ],
+      },
+      {
+        populate: [
+          { path: "from", select: "userName" },
+          { path: "to", select: "userName" },
+        ],
+        lean: true,
+      },
+    );
+    return message;
+  };
+
+  getGroupMessages = async (userId: string, groupId: string) => {
+    return await this.messageRepository.getMany(
+      {
+        to: groupId,
+      },
+      {
+        populate: [{ path: "from" }],
+      },
+    );
+  };
+
+  saveMessage = async (userId: string, data: { text: string; to: string; onModel: OnModel }) => {
+    return await this.messageRepository.create({
+      from: userId,
+      to: data.to,
+      text: data.text,
+      onModel: data.onModel,
+    });
   };
 }

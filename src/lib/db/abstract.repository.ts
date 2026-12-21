@@ -30,7 +30,7 @@ export abstract class AbstractRepository<T> {
     return this.model.findById(id);
   }
 
-  async findAll(filter: QueryFilter<T>) {
+  async getMany(filter: QueryFilter<T>, options: QueryOptions<T> = {}) {
     return this.model.find(filter);
   }
 
