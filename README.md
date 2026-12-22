@@ -1,83 +1,73 @@
-# Social Media App --- Backend API
+# Social Media App — Backend API
 
-A modular social-media backend built with **Node.js, Express 5,
-TypeScript, and MongoDB**. The project includes authentication, user
-profiles, follow relationships, posts, comments, and social features
-such as friend requests, groups, and message retrieval.
-
-> This README describes the implementation found in the supplied project
-> archive. Some integrations are present but are not yet complete; these
-> are identified in the **Implementation Notes** section.
+A modular social media backend built with **Node.js, Express 5, TypeScript, and MongoDB**. The application provides authentication, user management, social interactions, posts, comments, and additional social features.
 
 ## Tech Stack
 
--   **Runtime:** Node.js (ES modules)
--   **Language:** TypeScript
--   **API:** Express 5
--   **Database:** MongoDB with Mongoose
--   **Validation:** Zod
--   **Authentication:** JWT, bcrypt, Google OAuth client library
--   **Caching:** Redis with ioredis
--   **Dependency Injection:** tsyringe
--   **Real-time foundation:** Socket.IO
--   **GraphQL:** graphql and graphql-http
--   **File storage integration:** AWS S3 SDK and S3 presigned URLs
--   **Email:** Nodemailer or Mailjet
--   **Uploads:** Multer
+- **Runtime:** Node.js (ES Modules)
+- **Language:** TypeScript
+- **Backend Framework:** Express 5
+- **Database:** MongoDB with Mongoose
+- **Validation:** Zod
+- **Authentication:** JWT, bcrypt, Google OAuth
+- **Caching:** Redis with ioredis
+- **Dependency Injection:** tsyringe
+- **API Documentation:** Swagger / OpenAPI
+- **Real-time Foundation:** Socket.IO
+- **GraphQL:** graphql and graphql-http
+- **File Storage:** AWS S3 SDK and presigned URLs
+- **Email Services:** Nodemailer and Mailjet
+- **File Uploads:** Multer
 
 ## Features
 
-### Authentication
+### Authentication & Security
+- User registration and login
+- Access and refresh token management
+- Refresh token rotation and session management
+- Email verification using OTP
+- Password reset
+- Google sign-in
+- Two-step verification
+- Rate limiting on selected authentication endpoints
+- Protected routes and authorization checks
 
--   User registration and login
--   Access-token refresh and logout
--   Email/account verification using OTP
--   Password reset
--   Google sign-in
--   Two-step verification
--   Rate limiting on selected authentication endpoints
+### User Management & Social Features
+- Retrieve and update user profiles
+- Account privacy settings
+- Search users and get suggestions
+- Follow and unfollow users
+- Follow requests for private accounts
+- Accept and reject follow requests
+- Friend requests
+- User blocking
+- Group creation and listing
+- Retrieve friends
+- Retrieve private and group message history
 
-### User and Social Features
+### Posts & Comments
+- Create, retrieve, update, and delete posts
+- Retrieve authenticated user's posts
+- Create comments on posts
+- Retrieve comments by post
+- Retrieve individual comments
+- Update comments with ownership validation
+- Delete comments by their owner or the associated post owner
 
--   Retrieve and update a user profile
--   Update account privacy
--   Search users and retrieve suggestions
--   Follow and unfollow users
--   Follow requests for private accounts, including accept/reject
-    actions
--   Friend requests and blocking
--   Group creation and group listing
--   Retrieve friends and private/group message history
+### API Documentation
+- Interactive Swagger UI documentation
+- OpenAPI JSON specification
+- Documented request parameters, request bodies, responses, and authentication requirements
 
-### Posts and Comments
+## Project Architecture
 
--   Create, list, retrieve, update, and delete posts
--   Create and retrieve comments for a post
--   Retrieve, update, and delete individual comments
--   Ownership checks for post and comment modifications
+The project follows a modular, feature-based architecture with separation of concerns using controllers, services, repositories, models, and DTOs.
 
-## Project Structure
-
-``` text
+```text
 src/
 ├── app/
 │   ├── auth/
-│   │   ├── controller/
-│   │   ├── dto/
-│   │   ├── interface/
-│   │   ├── model/
-│   │   ├── repository/
-│   │   ├── service/
-│   │   └── utils/
 │   ├── user/
-│   │   ├── controller/
-│   │   ├── dto/
-│   │   ├── graphql/
-│   │   ├── interface/
-│   │   ├── model/
-│   │   ├── repository/
-│   │   ├── service/
-│   │   └── socket-io/
 │   ├── follow/
 │   ├── post/
 │   └── comment/
@@ -102,50 +92,47 @@ src/
 └── server.ts
 ```
 
-The feature modules use a controller/service/repository organization,
-with DTOs and models where applicable. Shared infrastructure is kept
-under `lib` and `pkg`.
-
 ## Getting Started
 
 ### Prerequisites
 
--   Node.js and npm
--   MongoDB
--   Redis
--   An AWS S3 bucket and credentials
--   An email provider account: Mailjet or an SMTP provider
+- Node.js
+- npm
+- MongoDB
+- Redis
+- AWS S3 account and credentials
+- An email provider account (Nodemailer SMTP or Mailjet)
 
 ### 1. Clone the repository
 
-``` bash
+```bash
 git clone https://github.com/abdelrahmanhamed56200-dev/social-media-app-Back-End.git
+
 cd social-media-app-Back-End
 ```
 
 ### 2. Install dependencies
 
-``` bash
+```bash
 npm install
 ```
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root. The application validates its
-environment configuration at startup.
+Create a `.env` file in the project root.
 
-``` env
+```env
 # Application
 PORT=3000
 
 # MongoDB
 MONGODB_URL=mongodb://127.0.0.1:27017/social-media-app
 
-# JWT secrets (use long, random values of at least 32 characters)
+# JWT
 JWT_SECRET=replace_with_a_long_random_access_secret
 JWT_REFRESH_SECRET=replace_with_a_long_random_refresh_secret
 
-# Google sign-in (optional)
+# Google Sign-In
 GOOGLE_WEB_OAUTH_CLIENT_ID=
 
 # Redis
@@ -159,17 +146,17 @@ S3_BUCKET_NAME=your_bucket_name
 S3_ACCESS_KEY=your_access_key
 S3_SECRET_KEY=your_secret_key
 
-# Choose exactly one mail provider: nodemailer or mailjet
+# Email Provider
 MAIL_PROVIDER=nodemailer
 
-# Nodemailer configuration (required when MAIL_PROVIDER=nodemailer)
+# Nodemailer
 MAIL_USER=your_smtp_username
 MAIL_PASS=your_smtp_password
 MAIL_HOST=your_smtp_host
 MAIL_PORT=465
 MAIL_FROM_EMAIL=your_verified_sender_email
 
-# Mailjet configuration (use these instead when MAIL_PROVIDER=mailjet)
+# Mailjet (use these instead when MAIL_PROVIDER=mailjet)
 # MAIL_PROVIDER=mailjet
 # MAILJET_API_KEY=your_mailjet_api_key
 # MAILJET_SECRET_KEY=your_mailjet_secret_key
@@ -177,160 +164,164 @@ MAIL_FROM_EMAIL=your_verified_sender_email
 # MAILJET_FROM_NAME=Your App Name
 ```
 
-**Important configuration details:** - `MONGODB_URL`, both JWT secrets,
-and all four S3 settings are required by the current environment
-schema. - Each JWT secret must contain at least 32 characters. -
-`REDIS_HOST` defaults to `127.0.0.1`; `REDIS_PORT` defaults to `6379`. -
-`GOOGLE_WEB_OAUTH_CLIENT_ID` is optional in the current schema. - Set
-`MAIL_PROVIDER` to either `nodemailer` or `mailjet`, then provide the
-matching provider variables. Do not configure both provider blocks as
-active `.env` entries.
-
-Never commit your real `.env` file or credentials.
+**Important:**
+- Use strong, unique JWT secrets with at least 32 characters.
+- Configure the environment variables required by the selected email provider.
+- Do not enable both email provider configurations simultaneously.
+- Never commit your real `.env` file or credentials.
 
 ### 4. Run the application
 
 Development mode:
 
-``` bash
+```bash
 npm run dev
 ```
 
-Type-check the project:
+Type-check:
 
-``` bash
+```bash
 npm run typecheck
 ```
 
-Build TypeScript:
+Build:
 
-``` bash
+```bash
 npm run build
 ```
 
 Start the compiled application:
 
-``` bash
+```bash
 npm start
 ```
 
 ## API Reference
 
-The REST API is mounted under `/api`.
+All REST API routes are mounted under `/api`.
 
-### Authentication --- `/api/auth`
+### Swagger / OpenAPI
 
-  Method   Endpoint                        Purpose
-  -------- ------------------------------- ---------------------------------------
-  POST     `/register`                     Register a user
-  POST     `/login`                        Log in
-  POST     `/refresh`                      Refresh tokens
-  POST     `/logout`                       Log out
-  PATCH    `/verify-account`               Verify an account
-  POST     `/send-otp`                     Request an OTP
-  PATCH    `/reset-password`               Reset a password
-  POST     `/verify-to-login`              Verify OTP for login
-  POST     `/login-with-google`            Sign in with Google
-  POST     `/enable-2-step-otp`            Request the two-step verification OTP
-  PATCH    `/enable-2-step-verification`   Enable two-step verification
+Interactive API documentation:
 
-### Users --- `/api/user`
+```text
+http://localhost:3000/api/docs
+```
 
-  Method   Endpoint                              Purpose
-  -------- ------------------------------------- -----------------------------------
-  GET      `/profile`                            Get the current user's profile
-  PATCH    `/profile`                            Update the current user's profile
-  PATCH    `/privacy`                            Update account privacy
-  GET      `/search`                             Search users
-  GET      `/suggestions`                        Get user suggestions
-  POST     `/upload-profile-pic`                 Upload a profile picture
-  POST     `/get-presigned-url`                  Generate an S3 presigned URL
-  DELETE   `/delete-profile-pic`                 Delete a profile picture
-  POST     `/create-friend-request`              Send a friend request
-  POST     `/accept-friend-request/:requestId`   Accept a friend request
-  POST     `/reject-friend-request/:requestId`   Reject a friend request
-  POST     `/block-user`                         Block a user
-  POST     `/group`                              Create a group
-  GET      `/groups`                             List groups
-  GET      `/friends`                            List friends
-  GET      `/messages/private/:friendId`         Retrieve private messages
-  GET      `/messages/group/:groupId`            Retrieve group messages
+OpenAPI JSON specification:
 
-### Follows --- `/api/follow`
+```text
+http://localhost:3000/api/docs.json
+```
 
-  Method   Endpoint                        Purpose
-  -------- ------------------------------- ------------------------------------
-  POST     `/:userId`                      Follow a user or request to follow
-  DELETE   `/:userId`                      Unfollow a user
-  GET      `/:userId/followers`            Get a user's followers
-  GET      `/:userId/following`            Get users followed by a user
-  GET      `/requests`                     Get incoming follow requests
-  PATCH    `/requests/:requestId/accept`   Accept a follow request
-  PATCH    `/requests/:requestId/reject`   Reject a follow request
+The Swagger documentation covers:
 
-### Posts --- `/api/post`
+- Authentication
+- User management
+- Follow relationships
+- Posts
+- Comments
 
-  Method   Endpoint   Purpose
-  -------- ---------- ------------------------------------
-  POST     `/`        Create a post
-  GET      `/`        Get the authenticated user's posts
-  GET      `/:id`     Get a post by ID
-  PATCH    `/:id`     Update a post
-  DELETE   `/:id`     Delete a post
+Protected REST endpoints use the application's authentication cookies.
 
-### Comments --- `/api/comment`
+### Authentication — `/api/auth`
 
-  Method   Endpoint          Purpose
-  -------- ----------------- ----------------------------
-  POST     `/post/:postId`   Create a comment on a post
-  GET      `/post/:postId`   Get comments for a post
-  GET      `/:id`            Get a comment by ID
-  PATCH    `/:id`            Update a comment
-  DELETE   `/:id`            Delete a comment
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/register` | Register a new user |
+| POST | `/login` | Authenticate a user |
+| POST | `/refresh` | Refresh authentication tokens |
+| POST | `/logout` | Log out |
+| PATCH | `/verify-account` | Verify an account |
+| POST | `/send-otp` | Request an OTP |
+| PATCH | `/reset-password` | Reset password |
+| POST | `/verify-to-login` | Verify OTP for login |
+| POST | `/login-with-google` | Google sign-in |
+| POST | `/enable-2-step-otp` | Request two-step verification OTP |
+| PATCH | `/enable-2-step-verification` | Enable two-step verification |
+
+### Users — `/api/user`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/profile` | Get current user profile |
+| PATCH | `/profile` | Update user profile |
+| PATCH | `/privacy` | Update account privacy |
+| GET | `/search` | Search users |
+| GET | `/suggestions` | Get user suggestions |
+| POST | `/upload-profile-pic` | Upload profile picture |
+| POST | `/get-presigned-url` | Generate S3 presigned URL |
+| DELETE | `/delete-profile-pic` | Delete profile picture |
+| POST | `/create-friend-request` | Send friend request |
+| POST | `/accept-friend-request/:requestId` | Accept friend request |
+| POST | `/reject-friend-request/:requestId` | Reject friend request |
+| POST | `/block-user` | Block a user |
+| POST | `/group` | Create a group |
+| GET | `/groups` | List groups |
+| GET | `/friends` | List friends |
+| GET | `/messages/private/:friendId` | Retrieve private messages |
+| GET | `/messages/group/:groupId` | Retrieve group messages |
+
+### Follows — `/api/follow`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/:userId` | Follow a user or send follow request |
+| DELETE | `/:userId` | Unfollow a user |
+| GET | `/:userId/followers` | Get followers |
+| GET | `/:userId/following` | Get following |
+| GET | `/requests` | Get incoming follow requests |
+| PATCH | `/requests/:requestId/accept` | Accept follow request |
+| PATCH | `/requests/:requestId/reject` | Reject follow request |
+
+### Posts — `/api/post`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/` | Create a post |
+| GET | `/` | Get authenticated user's posts |
+| GET | `/:id` | Get a post by ID |
+| PATCH | `/:id` | Update a post |
+| DELETE | `/:id` | Delete a post |
+
+### Comments — `/api/comment`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/post/:postId` | Create a comment |
+| GET | `/post/:postId` | Get comments for a post |
+| GET | `/:id` | Get a comment by ID |
+| PATCH | `/:id` | Update a comment |
+| DELETE | `/:id` | Delete a comment |
 
 ### GraphQL
 
-The GraphQL handler is mounted at:
+The GraphQL endpoint is mounted at:
 
-``` text
+```text
 /api/graphql
 ```
 
-The exact query and mutation schema should be checked in the GraphQL
-source before relying on individual operations.
+Refer to the GraphQL source for the available queries and mutations.
 
 ## Implementation Notes
 
-The following areas are present in the supplied source archive but
-should not be presented as fully completed features yet:
+Some integrations have foundational implementations but require additional work before being considered production-ready:
 
--   **GraphQL:** The GraphQL endpoint and schema are present, but some
-    operations (including the inspected post update/delete mutations)
-    are placeholders.
--   **Socket.IO:** Socket.IO setup and connection authentication are
-    present. A complete real-time chat/notification event workflow was
-    not evident in the inspected source.
--   **AWS S3:** S3 client operations and presigned URL support are
-    present, but the inspected `getFile` implementation is still a stub.
-    The upload middleware/storage configuration also needs a consistency
-    review before describing the upload pipeline as production-ready.
--   **Messaging:** Message-related models/repositories and message
-    retrieval routes are present; this README does not claim a complete
-    real-time messaging system.
--   **API documentation:** Swagger/OpenAPI documentation was not present
-    in the supplied archive.
+- **GraphQL:** The endpoint and schema are present, but some operations remain placeholders.
+- **Socket.IO:** Connection setup and authentication are implemented; a complete real-time messaging and notification workflow requires further development.
+- **AWS S3:** S3 operations and presigned URL support are present. The file retrieval implementation and upload pipeline require further review.
+- **Messaging:** Message-related models, repositories, and retrieval endpoints are present. This does not imply a complete real-time messaging system.
 
 ## Security Notes
 
--   Keep secrets and provider credentials in environment variables.
--   Use strong, unique JWT secrets.
--   Do not commit `.env` files.
--   Authentication and validation middleware are applied to protected
-    routes.
--   Selected authentication endpoints use rate limiting.
-
-This project has not been represented here as security-audited or
-production-certified.
+- Store secrets and credentials in environment variables.
+- Use strong and unique JWT secrets.
+- Never commit `.env` files.
+- Apply authentication and authorization to protected endpoints.
+- Validate incoming data before processing.
+- Use rate limiting on sensitive endpoints.
+- This project has not been represented as security-audited or production-certified.
 
 ## Author
 
