@@ -17,7 +17,7 @@ import { CommentRepository } from "../../app/comment/repository/comment.reposito
 import { RefreshSessionRepository } from "../../app/auth/repository/refresh-session.repository.js";
 import { TOKENS } from "./tokens.js";
 import { cacheProvider } from "../cache/init.js";
-import { S3CloudProvider } from "../../pkg/cloud/s3.cloud.js";
+import { s3CloudProvider } from "../cloud/init.js";
 import { NodemailerProvider } from "../../pkg/notification/nodemailer.js";
 import { MailjetProvider } from "../../pkg/notification/mailjet.js";
 import { FirebaseProvider } from "../../pkg/notification/firebase.js";
@@ -61,5 +61,5 @@ container.registerSingleton(TOKENS.NodeMailProvider, NodemailerProvider);
 container.registerSingleton(TOKENS.MailjetProvider, MailjetProvider);
 container.registerInstance(TOKENS.MailProvider, mailProvider);
 container.registerSingleton(TOKENS.FirebaseProvider, FirebaseProvider);
-container.registerSingleton(TOKENS.S3CloudProvider, S3CloudProvider);
+container.registerInstance(TOKENS.S3CloudProvider, s3CloudProvider);
 export default container;

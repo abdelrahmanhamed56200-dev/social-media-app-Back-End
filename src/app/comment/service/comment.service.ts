@@ -56,7 +56,7 @@ export class CommentService {
       throw new AppError("Post not found", 404);
     }
 
-    return this.commentRepository.findAll({
+    return this.commentRepository.getMany({
       postId: new Types.ObjectId(postId),
     });
   }

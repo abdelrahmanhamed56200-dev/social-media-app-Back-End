@@ -43,6 +43,4 @@ export declare class FollowRequestRepository extends AbstractRepository<IFollowR
         id: string;
     }) | null>;
 }
-declare const _default: FollowRequestRepository;
-export default _default;
 //# sourceMappingURL=follow-request.repository.d.ts.map

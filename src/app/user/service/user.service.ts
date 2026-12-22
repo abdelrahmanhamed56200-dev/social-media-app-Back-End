@@ -3,8 +3,8 @@ import { userNotExist } from "../errors.js";
 import type { Gender } from "../../../lib/enum/enum.js";
 import { FollowRepository } from "../../follow/repository/follow.repository.js";
 import { AppError } from "../../../lib/error/error.js";
-import type { ICloudProvider } from "../../../pkg/cloud/cloud.interface.js";
-import { s3CloudProvider } from "../../../lib/cloud/init.js";
+// import type { ICloudProvider } from "../../../pkg/cloud/cloud.interface.js";
+// import { s3CloudProvider } from "../../../lib/cloud/init.js";
 import fs from "node:fs";
 import { inject, injectable } from "tsyringe";
 import { TOKENS } from "../../../lib/di/tokens.js";
@@ -17,10 +17,11 @@ import type { GroupRepository } from "../repository/group.repository.js";
 import crypto from "crypto";
 import type { MessageRepository } from "../repository/message.repository.js";
 import type { OnModel } from "../interface/message.interface.js";
+import type { S3CloudProvider } from "../../../pkg/cloud/s3.cloud.js";
 @injectable()
 export class UserService {
   constructor(
-    @inject(TOKENS.S3CloudProvider) private readonly cloudProvider: ICloudProvider,
+    @inject(TOKENS.S3CloudProvider) private readonly s3CloudProvider: S3CloudProvider,
     @inject(TOKENS.CacheProvider) private readonly cacheProvider: ICacheProvider,
     @inject(TOKENS.UserRepository) private readonly userRepository: UserRepository,
     @inject(TOKENS.GroupRepository) private readonly groupRepository: GroupRepository,
@@ -94,12 +95,12 @@ export class UserService {
 
   uploadProfilePicture = async (file: Express.Multer.File, userId: string) => {
     file.buffer = fs.readFileSync(file.path);
-    const key = await this.cloudProvider.uploadFile(file, `users/${userId}/profilePicture`);
+    const key = await this.s3CloudProvider.uploadFile(file, `users/${userId}/profilePicture`);
     await this.userRepository.update({ _id: userId }, { profilePicturePath: key });
   };
 
   generatePresignedUrl = async (file: Partial<Express.Multer.File>, userId: string) => {
-    return await this.cloudProvider.generatePresignedUrl(file, `users/${userId}`);
+    return await this.s3CloudProvider.generatePresignedUrl(file, `users/${userId}`);
   };
 
   deleteProfilePicture = async (userId: string) => {
@@ -107,7 +108,7 @@ export class UserService {
     if (!user?.profilePicturePath) {
       throw new AppError("User does not have a profile picture", 404);
     }
-    await this.cloudProvider.deleteFile(user.profilePicturePath);
+    await this.s3CloudProvider.deleteFile(user.profilePicturePath);
     await this.userRepository.update({ _id: userId }, { $unset: { profilePicturePath: "" } });
   };
 

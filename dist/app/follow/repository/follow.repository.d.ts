@@ -29,6 +29,4 @@ export declare class FollowRepository extends AbstractRepository<IFollow> {
         __v: number;
     })[]>;
 }
-declare const _default: FollowRepository;
-export default _default;
 //# sourceMappingURL=follow.repository.d.ts.map

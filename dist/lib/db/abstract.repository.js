@@ -21,7 +21,7 @@ export class AbstractRepository {
     async findById(id) {
         return this.model.findById(id);
     }
-    async findAll(filter) {
+    async getMany(filter, options = {}) {
         return this.model.find(filter);
     }
     async deleteMany(filter) {

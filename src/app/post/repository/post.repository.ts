@@ -1,5 +1,7 @@
 import { AbstractRepository } from "../../../lib/db/abstract.repository.js";
-import { Post, type IPost } from "../model/post.model.js";
+import { Post } from "../model/post.model.js";
+import type { IPost } from "../interface/post.interface.js";
+
 import { injectable } from "tsyringe";
 
 @injectable()

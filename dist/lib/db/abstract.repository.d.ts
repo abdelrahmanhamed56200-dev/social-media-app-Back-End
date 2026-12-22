@@ -7,7 +7,7 @@ export declare abstract class AbstractRepository<T> {
     delete(filter: QueryFilter<T>): Promise<any>;
     getOne(filter: QueryFilter<T>): Promise<any>;
     findById(id: string): Promise<any>;
-    findAll(filter: QueryFilter<T>): Promise<any>;
+    getMany(filter: QueryFilter<T>, options?: QueryOptions<T>): Promise<any>;
     deleteMany(filter: QueryFilter<T>): Promise<any>;
 }
 //# sourceMappingURL=abstract.repository.d.ts.map

@@ -1,9 +1,11 @@
 import { Router } from "express";
-import authController from "../auth/controller/auth.controller.js";
 import * as indexDTO from "../auth/dto/index.js";
 import { validateRequestBody } from "../../lib/validation/validation.js";
 import * as limiter from "../auth/utils/limiter.js";
 import { authGuard } from "../../lib/auth/authGuard.js";
+import { TOKENS } from "../../lib/di/tokens.js";
+import container from "../../lib/di/container.js";
+const authController = container.resolve(TOKENS.AuthController);
 const authRouter = Router();
 authRouter.post("/register", limiter.registerLimiter, validateRequestBody(indexDTO.registerSchema), authController.register);
 authRouter.post("/login", limiter.loginLimiter, validateRequestBody(indexDTO.loginSchema), authController.login);

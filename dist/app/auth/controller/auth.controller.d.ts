@@ -1,7 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
-declare class AuthController {
-    private authService;
-    constructor();
+import { AuthService } from "../service/auth.service.js";
+export declare class AuthController {
+    private readonly authService;
+    constructor(authService: AuthService);
     register: (req: Request, res: Response, next: NextFunction) => Promise<void>;
     login: (req: Request, res: Response, next: NextFunction) => Promise<void>;
     refresh: (req: Request, res: Response, next: NextFunction) => Promise<void>;
@@ -14,6 +15,4 @@ declare class AuthController {
     sendEnable2StepOtp: (req: Request, res: Response, next: NextFunction) => Promise<void>;
     enable2stepVerification: (req: Request, res: Response, next: NextFunction) => Promise<void>;
 }
-declare const _default: AuthController;
-export default _default;
 //# sourceMappingURL=auth.controller.d.ts.map

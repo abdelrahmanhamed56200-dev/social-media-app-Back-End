@@ -1,5 +1,8 @@
 import { AppError } from "../error/error.js";
 import { verifyAccessToken } from "../../app/auth/utils/token.js";
+import { unauthorized } from "../../app/auth/errors.js";
+import { env } from "../config/env.js";
+import jwt, {} from "jsonwebtoken";
 export function authGuard(req, res, next) {
     try {
         const token = req.cookies?.access_token;
@@ -13,4 +16,14 @@ export function authGuard(req, res, next) {
         next(error);
     }
 }
+export const graphQLAuthGuard = (context) => {
+    const authorization = context.headers.authorization;
+    if (!authorization)
+        throw unauthorized;
+    const token = authorization?.split(" ")[1];
+    if (!token)
+        throw unauthorized;
+    const payload = jwt.verify(token, env.jwt.secret);
+    return payload;
+};
 //# sourceMappingURL=authGuard.js.map

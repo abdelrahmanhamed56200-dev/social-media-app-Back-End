@@ -33,6 +33,4 @@ export declare class RefreshSessionRepository {
     revokeAllUserSessions(userId: string): Promise<mongoose.UpdateWriteOpResult>;
     rotateSession(sessionId: string, newSession: IRefreshSession): Promise<null>;
 }
-declare const _default: RefreshSessionRepository;
-export default _default;
 //# sourceMappingURL=refresh-session.repository.d.ts.map

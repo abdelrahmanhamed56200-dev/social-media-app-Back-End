@@ -53,7 +53,7 @@ export class S3CloudProvider implements ICloudProvider {
     return command.input.Key as string;
   }
 
-  public async generatePresignedUrl(file: Express.Multer.File, path: string): Promise<string> {
+  public async generatePresignedUrl(file: Partial<Express.Multer.File>, path: string): Promise<string> {
     const command = new PutObjectCommand({
       Bucket: this.bucketName,
       Key: `${path}/${file.originalname}`,

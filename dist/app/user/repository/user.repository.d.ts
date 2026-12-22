@@ -44,6 +44,4 @@ export declare class UserRepository extends AbstractRepository<IUser> {
         __v: number;
     })[]>;
 }
-declare const _default: UserRepository;
-export default _default;
 //# sourceMappingURL=user.repository.d.ts.map

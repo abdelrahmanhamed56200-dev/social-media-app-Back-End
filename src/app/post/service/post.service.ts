@@ -7,7 +7,6 @@ import { TOKENS } from "../../../lib/di/tokens.js";
 import type { UserRepository } from "../../user/repository/user.repository.js";
 import type { IPost } from "../interface/post.interface.js";
 import type { IUser } from "../../user/interface/user.interface.js";
-import type { createPostDto } from "../dto/post.dto.js";
 
 @injectable()
 export class PostService {
@@ -16,8 +15,9 @@ export class PostService {
     @inject(TOKENS.CommentRepository) private readonly commentRepository: CommentRepository,
     @inject(TOKENS.UserRepository) private readonly userRepository: UserRepository,
   ) {}
-  createPost = async (dto: createPostDto, userId: string): Promise<IPost> => {
-    if (!dto.content?.trim()) {
+
+  createPost = async (content: string, userId: string): Promise<IPost> => {
+    if (!content?.trim()) {
       throw new AppError("Post content is required", 400);
     }
 
@@ -26,14 +26,17 @@ export class PostService {
     }
 
     const post = await this.postRepository.create({
-      content: dto.content.trim(),
+      content: content.trim(),
       userId: new Types.ObjectId(userId),
-      commentsCount: dto.commentsCount,
-      reactionsCount: dto.reactionsCount,
-      allowsComments: dto.allowsComments ?? true,
+      commentsCount: 0,
+      reactionsCount: 0,
+      allowsComments: true,
+      isDeleted: false,
     });
+
     const user = await this.userRepository.getOne({ _id: userId });
     post.user = user as IUser;
+
     return post;
   };
 
@@ -42,7 +45,7 @@ export class PostService {
       throw new AppError("Invalid user ID", 400);
     }
 
-    return this.postRepository.findAll({
+    return this.postRepository.getMany({
       userId: new Types.ObjectId(userId),
     });
   }

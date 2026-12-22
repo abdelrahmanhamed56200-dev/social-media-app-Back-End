@@ -1,4 +1,10 @@
+node_modules/
+dist/
 .env
-node_modules
-.md
-.json
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+.idea/
+.vscode/

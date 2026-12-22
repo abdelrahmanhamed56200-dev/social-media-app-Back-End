@@ -31,7 +31,7 @@ import {
 import { comparePassword, hashPassword } from "../utils/hash.js";
 import { Provider } from "../../../lib/enum/enum.js";
 import { verifyGoogleToken } from "../../../lib/utils/google-auth.js";
-import refreshSessionRepository from "../repository/refresh-session.repository.js";
+import { RefreshSessionRepository } from "../repository/refresh-session.repository.js";
 import { inject, injectable } from "tsyringe";
 import { TOKENS } from "../../../lib/di/tokens.js";
 import type { INotificationProvider } from "../../../pkg/notification/notification.interface.js";
@@ -41,6 +41,7 @@ export class AuthService {
   constructor(
     @inject(TOKENS.UserRepository) private readonly userRepository: UserRepository,
     @inject(TOKENS.MailProvider) private readonly mailProvider: INotificationProvider,
+    @inject(TOKENS.RefreshSessionRepository) private readonly refreshSessionRepository: RefreshSessionRepository,
   ) {}
   private getOtpKey(purpose: "verify" | "enable-2step" | "login" | "reset", email: string): string {
     return `otp:${purpose}:${email.trim().toLowerCase()}`;
@@ -83,7 +84,7 @@ export class AuthService {
     }
     const familyId = generateTokenFamilyId();
 
-    await refreshSessionRepository.createSession({
+    await this.refreshSessionRepository.createSession({
       userId: user._id,
       tokenHash: refreshTokenHash,
       jti: payload.jti,
@@ -267,7 +268,7 @@ export class AuthService {
 
       await this.userRepository.update({ _id: user._id }, { $set: { password: hashedPassword } });
 
-      await refreshSessionRepository.revokeAllUserSessions(user._id.toString());
+      await this.refreshSessionRepository.revokeAllUserSessions(user._id.toString());
       await this.userRepository.resetFailedLoginAttempts(user._id.toString());
     });
   }
@@ -324,7 +325,7 @@ export class AuthService {
       throw invalidOrExpiredRefreshToken;
     }
 
-    const session = await refreshSessionRepository.findByJti(payload.jti);
+    const session = await this.refreshSessionRepository.findByJti(payload.jti);
 
     if (!session) {
       throw invalidOrExpiredRefreshToken;
@@ -334,7 +335,7 @@ export class AuthService {
 
     if (session.status === "rotated") {
       if (session.tokenHash === oldHash) {
-        await refreshSessionRepository.revokeFamily(session.familyId);
+        await this.refreshSessionRepository.revokeFamily(session.familyId);
         throw logInAgain;
       }
 
@@ -372,13 +373,13 @@ export class AuthService {
       }),
     };
 
-    const rotatedSession = await refreshSessionRepository.rotateSession(session._id.toString(), newSession);
+    const rotatedSession = await this.refreshSessionRepository.rotateSession(session._id.toString(), newSession);
 
     if (!rotatedSession) {
-      const latestSession = await refreshSessionRepository.findByJti(payload.jti);
+      const latestSession = await this.refreshSessionRepository.findByJti(payload.jti);
 
       if (latestSession?.status === "rotated") {
-        await refreshSessionRepository.revokeFamily(latestSession.familyId);
+        await this.refreshSessionRepository.revokeFamily(latestSession.familyId);
       }
 
       throw logInAgain;
@@ -407,7 +408,7 @@ export class AuthService {
       return;
     }
 
-    const session = await refreshSessionRepository.findByJti(payload.jti);
+    const session = await this.refreshSessionRepository.findByJti(payload.jti);
 
     if (!session) {
       return;
@@ -419,6 +420,6 @@ export class AuthService {
       return;
     }
 
-    await refreshSessionRepository.revokeSession(session._id.toString());
+    await this.refreshSessionRepository.revokeSession(session._id.toString());
   }
 }

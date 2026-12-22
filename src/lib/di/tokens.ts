@@ -27,7 +27,7 @@ export const TOKENS = {
   Logger: Symbol("Logger"),
   Config: Symbol("Config"),
   Database: Symbol("Database"),
-  S3CloudProvider: Symbol("CloudProvider"),
+  S3CloudProvider: Symbol("S3CloudProvider"),
   CacheProvider: Symbol("CacheProvider"),
   NodeMailProvider: Symbol("NodeMailProvider"),
   MailjetProvider: Symbol("MailjetProvider"),

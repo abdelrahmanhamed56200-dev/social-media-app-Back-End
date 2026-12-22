@@ -1,20 +1,22 @@
-import { cacheProvider } from "./init.js";
+import container from "../di/container.js";
+import { TOKENS } from "../di/tokens.js";
+const cacheProvider = container.resolve(TOKENS.CacheProvider);
 export function withCache(ttl = 3600) {
     return async (req, res, next) => {
         let key = `${req.method}:${req.originalUrl}`;
         const cached = await cacheProvider.get(key);
         if (cached) {
-            res.setHeader('X-Cache', 'HIT');
+            res.setHeader("X-Cache", "HIT");
             return res.json(JSON.parse(cached));
         }
         const originalJson = res.json.bind(res);
-        res.json = ((body) => {
+        res.json = (body) => {
             if (res.statusCode >= 200 && res.statusCode < 300) {
                 cacheProvider.set(key, JSON.stringify(body), ttl);
-                res.setHeader('X-Cache', 'MISS');
+                res.setHeader("X-Cache", "MISS");
             }
             return originalJson(body);
-        });
+        };
         next();
     };
 }

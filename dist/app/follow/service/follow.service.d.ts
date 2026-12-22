@@ -1,5 +1,12 @@
 import mongoose from "mongoose";
-declare class FollowService {
+import { FollowRepository } from "../repository/follow.repository.js";
+import { UserRepository } from "../../user/repository/user.repository.js";
+import { FollowRequestRepository } from "../repository/follow-request.repository.js";
+export declare class FollowService {
+    private readonly followRepository;
+    private readonly followRequestRepository;
+    private readonly userRepository;
+    constructor(followRepository: FollowRepository, followRequestRepository: FollowRequestRepository, userRepository: UserRepository);
     followUser(followerId: string, followingId: string): Promise<(mongoose.Document<unknown, {}, import("../interface/follow.interface.js").IFollow, {}, mongoose.DefaultSchemaOptions> & import("../interface/follow.interface.js").IFollow & {
         _id: mongoose.Types.ObjectId;
     } & {
@@ -44,6 +51,4 @@ declare class FollowService {
         id: string;
     }>;
 }
-declare const _default: FollowService;
-export default _default;
 //# sourceMappingURL=follow.service.d.ts.map

@@ -1,6 +1,9 @@
 import { Router } from "express";
 import { authGuard } from "../../lib/auth/authGuard.js";
-import followController from "../follow/controller/follow.controller.js";
+import { FollowController } from "../follow/controller/follow.controller.js";
+import { container } from "tsyringe";
+import { TOKENS } from "../../lib/di/tokens.js";
+const followController = container.resolve(TOKENS.FollowController);
 const followRouter = Router();
 followRouter.post("/:userId", authGuard, followController.followUser);
 followRouter.delete("/:userId", authGuard, followController.unfollowUser);

@@ -1,10 +1,15 @@
 import type { HydratedDocument } from "mongoose";
 import type { IUser } from "../../user/interface/user.interface.js";
+import { UserRepository } from "../../user/repository/user.repository.js";
 import type { RegisterDto } from "../dto/index.js";
+import { RefreshSessionRepository } from "../repository/refresh-session.repository.js";
+import type { INotificationProvider } from "../../../pkg/notification/notification.interface.js";
 export declare class AuthService {
     private readonly userRepository;
+    private readonly mailProvider;
+    private readonly refreshSessionRepository;
+    constructor(userRepository: UserRepository, mailProvider: INotificationProvider, refreshSessionRepository: RefreshSessionRepository);
     private getOtpKey;
-    constructor();
     baseFunction<T>(email: string, code: string, purpose: "verify" | "enable-2step" | "login" | "reset", fn: (user: HydratedDocument<IUser>) => Promise<T>): Promise<T>;
     issueSession(user: HydratedDocument<IUser>): Promise<{
         accessToken: string;
@@ -36,6 +41,4 @@ export declare class AuthService {
     }>;
     logout(refreshToken: string): Promise<void>;
 }
-declare const _default: AuthService;
-export default _default;
 //# sourceMappingURL=auth.service.d.ts.map

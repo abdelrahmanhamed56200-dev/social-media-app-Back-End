@@ -1,8 +1,10 @@
 import { Router } from "express";
-import postController from "./controller/post.controller.js";
 import { authGuard } from "../../lib/auth/authGuard.js";
 import { validateRequestBody } from "../../lib/validation/validation.js";
 import { createPostDto, updatePostDto } from "./dto/post.dto.js";
+import { container } from "tsyringe";
+import { TOKENS } from "../../lib/di/tokens.js";
+const postController = container.resolve(TOKENS.PostController);
 const postRouter = Router();
 postRouter.post("/", authGuard, validateRequestBody(createPostDto), postController.createPost);
 postRouter.get("/", authGuard, postController.getAllPosts);

@@ -9,21 +9,21 @@ const schema = new Schema({
     },
     userId: {
         type: Schema.Types.ObjectId,
-        ref: 'User',
+        ref: "User",
         required: true,
     },
     commentsCount: {
         type: Number,
-        default: 0
+        default: 0,
     },
     reactionsCount: {
         type: Number,
-        default: 0
+        default: 0,
     },
     allowsComments: {
         type: Boolean,
         default: true,
-    }
+    },
 });
-export const Post = model('Post', schema);
+export const Post = model("Post", schema);
 //# sourceMappingURL=post.model.js.map

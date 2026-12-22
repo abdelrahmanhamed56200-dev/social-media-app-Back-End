@@ -1,8 +1,11 @@
 import { Router } from "express";
-import commentController from "./controller/comment.controller.js";
+import { CommentController } from "./controller/comment.controller.js";
 import { authGuard } from "../../lib/auth/authGuard.js";
 import { validateRequestBody } from "../../lib/validation/validation.js";
 import { createCommentDto, updateCommentDto } from "./dto/comment.dto.js";
+import { container } from "tsyringe";
+import { TOKENS } from "../../lib/di/tokens.js";
+const commentController = container.resolve(TOKENS.CommentController);
 const commentRouter = Router();
 commentRouter.post("/post/:postId", authGuard, validateRequestBody(createCommentDto), commentController.createComment);
 commentRouter.get("/post/:postId", authGuard, commentController.getPostComments);
